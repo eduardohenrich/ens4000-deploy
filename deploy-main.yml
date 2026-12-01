@@ -1,18 +1,16 @@
-name: Deploy para Producao (Netlify)
+name: Deploy Manual - Principal (main)
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar codigo do repositorio
+      - name: Baixar código da main
         uses: actions/checkout@v4
 
-      - name: Publicar no Netlify
+      - name: Publicar no Netlify (Principal)
         run: npx --yes netlify-cli deploy --prod --dir=.
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
