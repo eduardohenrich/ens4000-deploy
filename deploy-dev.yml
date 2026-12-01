@@ -1,0 +1,17 @@
+name: Deploy Manual - Desenvolvimento (dev)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código da dev
+        uses: actions/checkout@v4
+
+      - name: Publicar no Netlify (Desenvolvimento)
+        run: npx --yes netlify-cli deploy --prod --dir=.
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID_DEV }}
